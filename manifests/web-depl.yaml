@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: web-depl
   annotations:
-    kubernetes.io/change-cause: "Changed the front end to httpd:2.4.630"
+    kubernetes.io/change-cause: "Changed the front end back to httpd:2.4.63"
 spec:
   replicas: 3
   strategy:
@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
       - name: httpd-pod
-        image: httpd:2.4.630
+        image: httpd:2.4.63
         command: ["/bin/bash", "-c", 'echo "<h1>ShelfLife - served by $(hostname -i)</h1>" >> /usr/local/apache2/htdocs/index.html && exec httpd-foreground']
         ports:
           - containerPort: 80
