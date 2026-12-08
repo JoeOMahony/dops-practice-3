@@ -19,3 +19,15 @@ spec:
         command: ["/bin/bash", "-c", 'echo "<h1>ShelfLife - served by $(hostname -i)</h1>" >> /usr/local/apache2/htdocs/index.html && exec httpd-foreground']
         ports:
           - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-svc
+spec:
+  ports:
+  - port: 8080
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: web-depl
