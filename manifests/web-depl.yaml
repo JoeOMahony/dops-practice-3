@@ -1,21 +1,21 @@
 apiVersion: apps/v1
-kind: ReplicaSet
+kind: Deployment
 metadata:
-  name: httpd-replica
+  name: web-depl
 spec:
-  replicas: 4
+  replicas: 3
   selector:
     matchLabels:
-      app: httpd
+      app: web-depl
   template:
     metadata:
       name: httpd-pod
       labels:
-        app: httpd
+        app: web-depl
     spec:
       containers:
       - name: httpd-pod
-        image: httpd:latest
-        command: ["/bin/bash", "-c", 'echo "<h2>Hello from $(hostname -i)</h2>" >> /usr/local/apache2/htdocs/index.html && exec httpd-foreground']
+        image: httpd:2.4.62
+        command: ["/bin/bash", "-c", 'echo "<h1>ShelfLife - served by $(hostname -i)</h1>" >> /usr/local/apache2/htdocs/index.html && exec httpd-foreground']
         ports:
           - containerPort: 80
