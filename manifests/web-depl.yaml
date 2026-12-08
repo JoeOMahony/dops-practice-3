@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: httpd-replica
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: httpd
+  template:
+    metadata:
+      name: httpd-pod
+      labels:
+        app: httpd
+    spec:
+      containers:
+      - name: httpd-pod
+        image: httpd:latest
+        command: ["/bin/bash", "-c", 'echo "<h2>Hello from $(hostname -i)</h2>" >> /usr/local/apache2/htdocs/index.html && exec httpd-foreground']
+        ports:
+          - containerPort: 80
