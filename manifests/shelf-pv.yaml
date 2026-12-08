@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: mongo-pv
+  name: shelf-pv
 spec:
   capacity:
     storage: 1Gi
@@ -12,12 +12,12 @@ spec:
   storageClassName: manual
   # A local volume exists on one node only.
   local:
-    path: /mnt/mongo-data
+    path: /mnt/catalogue-data
   # The node that has this volume:
   nodeAffinity:
     required:
       nodeSelectorTerms:
         - matchExpressions:
-          - key: mongo-data
+          - key: catalogue-data
             operator: In
             values: ["true"]
