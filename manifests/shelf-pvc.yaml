@@ -1,11 +1,10 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: mongo-pvc
+  name: shelf-pvc
 spec:
   storageClassName: manual
-  # Bind to this specific PV.
-  volumeName: mongo-pv
+  volumeName: shelf-pv
   accessModes:
     - ReadWriteOnce
   resources:
