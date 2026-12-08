@@ -6,12 +6,12 @@ metadata:
     kubernetes.io/change-cause: "Upgraded the front end to httpd:2.4.63"
 spec:
   replicas: 3
-  selector:
   strategy:
     type: RollingUpdate
     rollingUpdate:
       maxSurge: 1
       maxUnavailable: 0
+  selector:
     matchLabels:
       app: web-depl
   template:
