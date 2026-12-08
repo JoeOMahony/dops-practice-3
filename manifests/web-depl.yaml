@@ -2,9 +2,16 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: web-depl
+  annotations:
+    kubernetes.io/change-cause: "Added update strategy for a max surge of one with 0 unavailable"
 spec:
   replicas: 3
   selector:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
     matchLabels:
       app: web-depl
   template:
