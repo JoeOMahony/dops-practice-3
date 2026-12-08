@@ -1,17 +1,17 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: mongo
+  name: catalogue-db
 spec:
-  serviceName: mongo-svc
+  serviceName: catalogue-svc
   replicas: 1
   selector: 
     matchLabels:
-      app: mongo-pod
+      app: catalogue-pod
   template:
     metadata:
       labels:
-        app: mongo-pod
+        app: catalogue-pod
     spec:
       # Run on the worker node that holds the data.
       affinity:
@@ -19,7 +19,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
               nodeSelectorTerms:
                 - matchExpressions:
-                    - key: mongo-data
+                    - key: catalogue-data
                       operator: In
                       values: ["true"]
       # Runs to completion before the mongo container starts.
@@ -32,7 +32,7 @@ spec:
           runAsUser: 0
         volumeMounts:
         - mountPath: /data/db
-          name: mongo-volume
+          name: catalogue-volume
       containers:
       - image: mongo:7.0.35
         name: mongo
@@ -54,8 +54,8 @@ spec:
           periodSeconds: 5
         volumeMounts:
         - mountPath: /data/db
-          name: mongo-volume
+          name: catalogue-volume
       volumes:
-      - name: mongo-volume
+      - name: catalogue-volume
         persistentVolumeClaim:
-          claimName: mongo-pvc
+          claimName: shelf-pvc
