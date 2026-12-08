@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: mongo-svc
+  name: catalogue-svc
 spec:
   clusterIP: None
   ports:
@@ -9,4 +9,4 @@ spec:
     protocol: TCP
     targetPort: 27017
   selector:
-    app: mongo-pod
+    app: catalogue-pod
